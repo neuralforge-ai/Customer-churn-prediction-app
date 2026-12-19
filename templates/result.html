@@ -1,57 +1,14 @@
 <!DOCTYPE html>
-<html>
-
-<head>
-
-<meta charset="UTF-8">
-
-<title>Prediction Result</title>
-
-<link rel="stylesheet"
-href="{{ url_for('static', filename='style.css') }}">
-
-</head>
-
-<body>
-
-<div class="container">
-
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Prediction Result</title>
+<style>
+body{font-family:Arial;background:#f4f7fb;display:flex;justify-content:center;padding:30px}
+.card{background:#fff;padding:30px;border-radius:12px;width:380px;text-align:center;box-shadow:0 2px 10px #ccc}
+h1{color:#1565c0}
+a{display:block;margin-top:20px;padding:12px;background:#1565c0;color:#fff;text-decoration:none;border-radius:6px}
+</style></head><body><div class="card">
 <h1>Prediction Result</h1>
-
-<h2>
-
-{{ prediction }}
-
-</h2>
-
-{% if probability %}
-
-<p>
-
-Prediction Probability
-
-</p>
-
-<h3>
-
-{{ probability }}
-
-</h3>
-
-{% endif %}
-
-<a href="/">
-
-<button>
-
-Try Another Prediction
-
-</button>
-
-</a>
-
-</div>
-
-</body>
-
-</html>
+{% if churn %}<h2 style="color:#c62828">Customer is likely to Churn</h2>
+{% else %}<h2 style="color:green">Customer is NOT likely to Churn</h2>{% endif %}
+<p>Churn probability</p><h3>{{ prob }}%</h3>
+<a href="/">Try Another Prediction</a>
+</div></body></html>
