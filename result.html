@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Prediction Result</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Prediction Result</h1>
+
+<h2>
+
+{{ prediction }}
+
+</h2>
+
+{% if probability %}
+
+<p>
+
+Prediction Probability
+
+</p>
+
+<h3>
+
+{{ probability }}
+
+</h3>
+
+{% endif %}
+
+<a href="/">
+
+<button>
+
+Try Another Prediction
+
+</button>
+
+</a>
+
+</div>
+
+</body>
+
+</html>
